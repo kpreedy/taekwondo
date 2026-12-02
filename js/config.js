@@ -6,5 +6,5 @@
 // in the current browser.
 export const CONFIG = {
   SUPABASE_URL: 'https://kqvifzkmpcrqonalmevp.supabase.co',
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_ANON_KEY: 'sb_publishable_YsgceWeZiKAF3ov8sI8Q7Q_4E0kz1m2',
 };
