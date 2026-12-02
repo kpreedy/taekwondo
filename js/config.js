@@ -5,6 +5,6 @@
 // While these are blank the app runs in DEMO MODE with sample data saved only
 // in the current browser.
 export const CONFIG = {
-  SUPABASE_URL: '',
+  SUPABASE_URL: 'https://kqvifzkmpcrqonalmevp.supabase.co',
   SUPABASE_ANON_KEY: '',
 };
