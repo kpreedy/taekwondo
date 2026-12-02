@@ -12,6 +12,8 @@ const RANKS = [
   ['1st Gup', 100, 30, '#d32f2f', '#111111'], ['Black', 110, 40, '#111111', '#d32f2f'], ['1st Dan', 120, 60, '#111111', null],
   ['2nd Dan', 130, 80, '#111111', null], ['3rd Dan', 140, 100, '#111111', null], ['4th Dan', 150, null, '#111111', null],
   ['5th Dan', 160, null, '#111111', null], ['6th Dan', 170, null, '#111111', null],
+  ['7th Dan', 180, null, '#111111', null], ['8th Dan', 190, null, '#111111', null], ['9th Dan', 200, null, '#111111', null],
+  ['10th Dan', 210, null, '#111111', null],
 ].map(([name, sort, min_sessions, color, tip_color]) => ({ name, sort, min_sessions, color, tip_color }));
 
 // Invented sample people — not real students.

@@ -30,7 +30,11 @@ insert into public.ranks (name, sort, min_sessions, color, tip_color) values
   ('3rd Dan', 140, 100, '#111111', null),
   ('4th Dan', 150, null, '#111111', null),
   ('5th Dan', 160, null, '#111111', null),
-  ('6th Dan', 170, null, '#111111', null)
+  ('6th Dan', 170, null, '#111111', null),
+  ('7th Dan', 180, null, '#111111', null),
+  ('8th Dan', 190, null, '#111111', null),
+  ('9th Dan', 200, null, '#111111', null),
+  ('10th Dan', 210, null, '#111111', null)
 on conflict (name) do nothing;
 
 -- ───────────────────────── Students ─────────────────────────
