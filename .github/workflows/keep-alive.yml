@@ -15,5 +15,5 @@ jobs:
           URL=$(grep -oP "SUPABASE_URL:\s*'\K[^']*" js/config.js || true)
           KEY=$(grep -oP "SUPABASE_ANON_KEY:\s*'\K[^']*" js/config.js || true)
           if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Supabase not configured yet — skipping."; exit 0; fi
-          curl -fsS "$URL/rest/v1/settings?select=key&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -o /dev/null
+          curl -fsS "$URL/rest/v1/settings?select=key&limit=1" -H "apikey: $KEY" -o /dev/null
           echo "Pinged $URL"
