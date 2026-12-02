@@ -1,0 +1,19 @@
+# Supabase's free plan pauses a database after ~7 days with no activity
+# (e.g. over the Christmas break). This pings it every 3 days so it stays awake.
+name: Keep database awake
+on:
+  schedule:
+    - cron: "17 20 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping Supabase
+        run: |
+          URL=$(grep -oP "SUPABASE_URL:\s*'\K[^']*" js/config.js || true)
+          KEY=$(grep -oP "SUPABASE_ANON_KEY:\s*'\K[^']*" js/config.js || true)
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Supabase not configured yet — skipping."; exit 0; fi
+          curl -fsS "$URL/rest/v1/settings?select=key&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -o /dev/null
+          echo "Pinged $URL"
