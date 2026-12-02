@@ -128,6 +128,13 @@ begin
   end loop;
 end $$;
 
+-- Newer Supabase projects don't automatically give the signed-in role access
+-- to new tables, so grant it explicitly (RLS above still applies).
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant execute on all functions in schema public to authenticated;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
+
 -- keep updated_at fresh
 create or replace function public.touch_updated_at() returns trigger language plpgsql as $$
 begin new.updated_at = now(); return new; end $$;
